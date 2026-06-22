@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: 0.3s;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: white !important;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 50px;
+            color: white;
+            border: 4px solid #667eea;
+        }
+
+        .profile-section h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .profile-section p {
+            color: #999;
+            font-size: 14px;
+            margin: 3px 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: #f0f0f0;
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card i {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h5 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .child-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .child-card h5 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .child-card p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .data-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .data-table thead {
+            background: #f0f0f0;
+        }
+
+        .data-table th {
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            border: none;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .badge-present {
+            background: #4ecdc4;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .badge-absent {
+            background: #ff6b6b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .notification-box {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .notification-box:hover {
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .notification-box h6 {
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .notification-box .time {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .notification-box .details {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .entry-notification {
+            border-left-color: #4ecdc4 !important;
+        }
+
+        .exit-notification {
+            border-left-color: #ffd93d !important;
+        }
+
+        .marks-container {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .mark-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .mark-item-subject {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .mark-item-score {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            margin-top: 8px;
+        }
+
+        .attendance-stat {
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .attendance-stat h6 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .attendance-percent {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .attendance-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .attendance-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4 0%, #667eea 100%);
+            border-radius: 3px;
+        }
+
+        .entry-exit-time {
+            display: flex;
+            justify-content: space-around;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .entry-exit-time div {
+            flex: 1;
+        }
+
+        .entry-exit-time h6 {
+            margin-bottom: 10px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .entry-exit-time p {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .entry-exit-time {
+                flex-direction: column;
+            }
+
+            .entry-exit-time div {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">👨‍👩‍👧 Parent Portal</a>
+        <div style="color: white; margin-right: 20px; font-size: 14px;">
+            <i class="fas fa-user-circle"></i> Welcome, <span id="navParentName">Parent</span>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-home"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="event.preventDefault(); logoutUser();" style="color: #ffd93d !important;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="sidebar">
+                <!-- Profile Section -->
+                <div class="profile-section">
+                    <div class="profile-img">👨‍👩‍👧</div>
+                    <h4 id="sidebarParentName">Mr. Sharma</h4>
+                    <p>Parent/Guardian</p>
+                    <p id="childInfo">Child: Arjun Sharma</p>
+                </div>
+
+                <!-- Menu -->
+                <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#marks" class="menu-item" onclick="showSection('marks')">
+                    <i class="fas fa-star"></i> Child Marks
+                </a>
+                <a href="#attendance" class="menu-item" onclick="showSection('attendance')">
+                    <i class="fas fa-calendar-check"></i> Attendance
+                </a>
+                <a href="#tracking" class="menu-item" onclick="showSection('tracking')">
+                    <i class="fas fa-bell"></i> Entry/Exit Time
+                </a>
+                <a href="#notifications" class="menu-item" onclick="showSection('notifications')">
+                    <i class="fas fa-envelope"></i> Notifications
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="main-content">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Parent Dashboard</h2>
+
+                <!-- Child Card -->
+                <div class="child-card">
+                    <h5><i class="fas fa-user-circle"></i> Child Information</h5>
+                    <p><strong>Name:</strong> Arjun Sharma</p>
+                    <p><strong>Roll Number:</strong> ST-001</p>
+                    <p><strong>Class:</strong> 10-A</p>
+                    <p><strong>School:</strong> Delhi Public School</p>
+                    <p><strong>Current GPA:</strong> 3.9/4.0</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h5>Overall Marks</h5>
+                            <p>89%</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h5>Attendance</h5>
+                            <p>94%</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h5>On-Time Arrival</h5>
+                            <p>97%</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-trophy"></i>
+                            <h5>Rank</h5>
+                            <p>5th</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Summary -->
+                <h4 class="section-title mt-5"><i class="fas fa-info-circle"></i> Quick Summary</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; text-align: center;">
+                            <h6><i class="fas fa-pencil-alt"></i> Latest Assessment</h6>
+                            <p style="font-size: 20px; color: #667eea; font-weight: bold; margin: 10px 0;">Mathematics</p>
+                            <p style="color: #999; font-size: 12px;">Score: 92/100</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; text-align: center;">
+                            <h6><i class="fas fa-calendar"></i> Upcoming Events</h6>
+                            <p style="font-size: 20px; color: #667eea; font-weight: bold; margin: 10px 0;">2</p>
+                            <p style="color: #999; font-size: 12px;">Parent-Teacher Meet, Sports Day</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; text-align: center;">
+                            <h6><i class="fas fa-exclamation-circle"></i> Unread Messages</h6>
+                            <p style="font-size: 20px; color: #667eea; font-weight: bold; margin: 10px 0;">1</p>
+                            <p style="color: #999; font-size: 12px;">From Class Teacher</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Child Marks Section -->
+            <div id="marks" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-star"></i> Child's Academic Marks</h2>
+
+                <div class="marks-container">
+                    <h5 style="margin-bottom: 20px; color: #333;">📚 Semester 1 Marks (2025-2026)</h5>
+
+                    <div class="mark-item">
+                        <div>
+                            <div class="mark-item-subject">Mathematics</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">Max: 100</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="mark-item-score">92</div>
+                            <div style="font-size: 12px; color: #4ecdc4;">A+ Grade</div>
+                        </div>
+                    </div>
+
+                    <div class="mark-item">
+                        <div>
+                            <div class="mark-item-subject">English</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">Max: 100</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="mark-item-score">88</div>
+                            <div style="font-size: 12px; color: #4ecdc4;">A Grade</div>
+                        </div>
+                    </div>
+
+                    <div class="mark-item">
+                        <div>
+                            <div class="mark-item-subject">Science</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">Max: 100</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="mark-item-score">85</div>
+                            <div style="font-size: 12px; color: #4ecdc4;">A Grade</div>
+                        </div>
+                    </div>
+
+                    <div class="mark-item">
+                        <div>
+                            <div class="mark-item-subject">History</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">Max: 100</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="mark-item-score">90</div>
+                            <div style="font-size: 12px; color: #4ecdc4;">A+ Grade</div>
+                        </div>
+                    </div>
+
+                    <div class="mark-item">
+                        <div>
+                            <div class="mark-item-subject">Geography</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">Max: 100</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="mark-item-score">87</div>
+                            <div style="font-size: 12px; color: #4ecdc4;">A Grade</div>
+                        </div>
+                    </div>
+
+                    <div class="mark-item">
+                        <div>
+                            <div class="mark-item-subject">Computer Science</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">Max: 100</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="mark-item-score">95</div>
+                            <div style="font-size: 12px; color: #4ecdc4;">A+ Grade</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Summary -->
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 25px; text-align: center;">
+                    <h5>📊 Overall Performance</h5>
+                    <p style="font-size: 28px; font-weight: bold; margin: 15px 0;">89%</p>
+                    <p style="margin: 0;">Overall Average | Class Rank: 5th</p>
+                </div>
+            </div>
+
+            <!-- Attendance Section -->
+            <div id="attendance" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-calendar-check"></i> Attendance Record</h2>
+
+                <!-- Summary Stats -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="attendance-stat">
+                            <h6>Total Days</h6>
+                            <div class="attendance-percent">180</div>
+                            <p style="font-size: 12px; color: #999;">Current Session</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="attendance-stat">
+                            <h6>Days Present</h6>
+                            <div class="attendance-percent">169</div>
+                            <p style="font-size: 12px; color: #999;">94% Attendance</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="attendance-stat">
+                            <h6>Days Absent</h6>
+                            <div class="attendance-percent">11</div>
+                            <p style="font-size: 12px; color: #999;">With Leave</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="attendance-stat">
+                            <h6>Late Arrivals</h6>
+                            <div class="attendance-percent">5</div>
+                            <p style="font-size: 12px; color: #999;">3% of Total</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Breakdown -->
+                <h5 style="margin-top: 30px; margin-bottom: 20px; color: #333;">Monthly Attendance Breakdown</h5>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Days Worked</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Late</th>
+                                <th>Attendance %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>January</td>
+                                <td>22</td>
+                                <td><span class="badge-present">21</span></td>
+                                <td><span class="badge-absent">1</span></td>
+                                <td>0</td>
+                                <td><strong>95%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>February</td>
+                                <td>20</td>
+                                <td><span class="badge-present">20</span></td>
+                                <td><span class="badge-absent">0</span></td>
+                                <td>1</td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>March</td>
+                                <td>10</td>
+                                <td><span class="badge-present">9</span></td>
+                                <td><span class="badge-absent">1</span></td>
+                                <td>0</td>
+                                <td><strong>90%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Entry/Exit Time Tracking Section -->
+            <div id="tracking" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-clock"></i> Entry & Exit Time Tracking</h2>
+
+                <!-- Today's Status -->
+                <h5 style="margin-bottom: 20px; color: #333;">📅 Today's Status (March 11, 2026)</h5>
+
+                <div class="entry-exit-time">
+                    <div>
+                        <h6>🚸 School Entry</h6>
+                        <p>08:15 AM</p>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 5px;">On Time - Gate 1</p>
+                    </div>
+                    <div style="border-left: 1px solid rgba(255,255,255,0.3); border-right: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div>
+                        <h6>🏫 School Exit</h6>
+                        <p>03:45 PM</p>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 5px;">On Schedule - Gate 2</p>
+                    </div>
+                </div>
+
+                <!-- Recent Entry/Exit Records -->
+                <h5 style="margin: 30px 0 20px; color: #333;">📋 Entry & Exit Records</h5>
+
+                <div class="notification-box entry-notification">
+                    <h6><i class="fas fa-sign-in-alt"></i> School Entry</h6>
+                    <div class="time">08:15 AM</div>
+                    <div class="details">
+                        <strong>Date:</strong> March 11, 2026<br>
+                        <strong>Status:</strong> On Time<br>
+                        <strong>Gate:</strong> Main Gate 1<br>
+                        <strong>Location:</strong> School Campus
+                    </div>
+                </div>
+
+                <div class="notification-box exit-notification">
+                    <h6><i class="fas fa-sign-out-alt"></i> School Exit</h6>
+                    <div class="time">03:45 PM</div>
+                    <div class="details">
+                        <strong>Date:</strong> March 11, 2026<br>
+                        <strong>Status:</strong> On Schedule<br>
+                        <strong>Gate:</strong> Secondary Gate 2<br>
+                        <strong>Location:</strong> School Campus
+                    </div>
+                </div>
+
+                <div class="notification-box entry-notification">
+                    <h6><i class="fas fa-sign-in-alt"></i> School Entry</h6>
+                    <div class="time">08:12 AM</div>
+                    <div class="details">
+                        <strong>Date:</strong> March 10, 2026<br>
+                        <strong>Status:</strong> On Time<br>
+                        <strong>Gate:</strong> Main Gate 1<br>
+                        <strong>Location:</strong> School Campus
+                    </div>
+                </div>
+
+                <div class="notification-box exit-notification">
+                    <h6><i class="fas fa-sign-out-alt"></i> School Exit</h6>
+                    <div class="time">03:42 PM</div>
+                    <div class="details">
+                        <strong>Date:</strong> March 10, 2026<br>
+                        <strong>Status:</strong> On Schedule<br>
+                        <strong>Gate:</strong> Secondary Gate 2<br>
+                        <strong>Location:</strong> School Campus
+                    </div>
+                </div>
+
+                <div class="notification-box entry-notification">
+                    <h6><i class="fas fa-sign-in-alt"></i> School Entry</h6>
+                    <div class="time">08:18 AM</div>
+                    <div class="details">
+                        <strong>Date:</strong> March 9, 2026<br>
+                        <strong>Status:</strong> Late (3 mins after bell)<br>
+                        <strong>Gate:</strong> Main Gate 1<br>
+                        <strong>Location:</strong> School Campus
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div id="notifications" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-envelope"></i> Notifications & Messages</h2>
+
+                <div class="notification-box" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-bell"></i> Parent-Teacher Meeting Scheduled</h6>
+                    <div class="details" style="margin-top: 10px;">
+                        <strong>Date & Time:</strong> March 15, 2026 at 3:30 PM<br>
+                        <strong>Teacher:</strong> Mrs. Priya Sharma (Class Teacher)<br>
+                        <strong>Topic:</strong> Child's Performance & Overall Development<br>
+                        <strong>Location:</strong> School Campus - Room 10
+                    </div>
+                </div>
+
+                <div class="notification-box" style="border-left-color: #4ecdc4;">
+                    <h6><i class="fas fa-trophy"></i> Achievement Alert</h6>
+                    <div class="details" style="margin-top: 10px;">
+                        <strong>Achievement:</strong> Scored 92/100 in Mathematics Midterm Exam<br>
+                        <strong>Class Rank:</strong> 1st in Subject<br>
+                        <strong>Congratulations!</strong> Keep up the excellent work.<br>
+                        <strong>Date:</strong> March 8, 2026
+                    </div>
+                </div>
+
+                <div class="notification-box" style="border-left-color: #ffd93d;">
+                    <h6><i class="fas fa-exclamation-circle"></i> Attendance Alert</h6>
+                    <div class="details" style="margin-top: 10px;">
+                        <strong>Alert:</strong> Attendance falling below 96% threshold<br>
+                        <strong>Current:</strong> 94%<br>
+                        <strong>Action Required:</strong> Ensure regular attendance<br>
+                        <strong>Date:</strong> March 7, 2026
+                    </div>
+                </div>
+
+                <div class="notification-box" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-pencil-alt"></i> Assignment Submitted</h6>
+                    <div class="details" style="margin-top: 10px;">
+                        <strong>Subject:</strong> English Literature<br>
+                        <strong>Assignment:</strong> Essay on "Leadership Qualities"<br>
+                        <strong>Status:</strong> Submitted ✓<br>
+                        <strong>Date:</strong> March 6, 2026
+                    </div>
+                </div>
+
+                <div class="notification-box" style="border-left-color: #4ecdc4;">
+                    <h6><i class="fas fa-calendar"></i> Sports Day</h6>
+                    <div class="details" style="margin-top: 10px;">
+                        <strong>Event:</strong> Annual Sports Day 2026<br>
+                        <strong>Scheduled:</strong> March 22, 2026<br>
+                        <strong>Your Child:</strong> Participating in 100m Run & Relay<br>
+                        <strong>Note:</strong> Please ensure proper sports attire
+                    </div>
+                </div>
+
+                <div class="notification-box" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-info-circle"></i> School Closure Notice</h6>
+                    <div class="details" style="margin-top: 10px;">
+                        <strong>Alert:</strong> School will remain closed on March 21 (Holi Festival)<br>
+                        <strong>Holiday Type:</strong> National Holiday<br>
+                        <strong>Reopening Date:</strong> March 22, 2026<br>
+                        <strong>Notice Date:</strong> March 5, 2026
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load parent data from localStorage
+    function loadParentData() {
+        const userData = localStorage.getItem("userLoggedIn");
+        
+        if (!userData) {
+            window.location.href = "index.html";
+            return;
+        }
+
+        const user = JSON.parse(userData);
+        const parentName = user.studentName || "Parent";
+        
+        document.getElementById('navParentName').textContent = parentName;
+        document.getElementById('sidebarParentName').textContent = parentName;
+        
+        console.log("Parent logged in:", user);
+    }
+
+    function showSection(sectionId) {
+        const sections = ['dashboard', 'marks', 'attendance', 'tracking', 'notifications'];
+        sections.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.style.display = 'none';
+        });
+
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) selectedSection.style.display = 'block';
+
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        if (event && event.target) {
+            const menuItem = event.target.closest('.menu-item');
+            if (menuItem) menuItem.classList.add('active');
+        }
+    }
+
+    function logoutUser() {
+        if (confirm("Are you sure you want to logout?")) {
+            localStorage.removeItem("userLoggedIn");
+            document.body.style.opacity = "0";
+            document.body.style.transition = "opacity 0.5s ease";
+            
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 500);
+        }
+    }
+
+    window.addEventListener('load', function() {
+        loadParentData();
+    });
+
+    // Prevent back button after logout
+    window.addEventListener('pageshow', function(event) {
+        const userData = localStorage.getItem("userLoggedIn");
+        if (!userData) {
+            window.location.href = "index.html";
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

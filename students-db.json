@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Aarav Kumar",
+    "studentId": "STU001",
+    "location": {
+      "latitude": 11.8664,
+      "longitude": 78.1460
+    },
+    "status": "online",
+    "lastUpdate": "2026-03-15T10:30:00Z"
+  },
+  {
+    "name": "Isha Sharma",
+    "studentId": "STU002",
+    "location": {
+      "latitude": 11.8680,
+      "longitude": 78.1475
+    },
+    "status": "online",
+    "lastUpdate": "2026-03-15T10:30:05Z"
+  },
+  {
+    "name": "Rohan Patel",
+    "studentId": "STU003",
+    "location": {
+      "latitude": 11.8650,
+      "longitude": 78.1440
+    },
+    "status": "offline",
+    "lastUpdate": "2026-03-15T10:25:00Z"
+  },
+  {
+    "name": "Priya Singh",
+    "studentId": "STU004",
+    "location": {
+      "latitude": 11.8695,
+      "longitude": 78.1490
+    },
+    "status": "online",
+    "lastUpdate": "2026-03-15T10:30:10Z"
+  },
+  {
+    "name": "Arjun Dev",
+    "studentId": "STU005",
+    "location": {
+      "latitude": 11.8620,
+      "longitude": 78.1425
+    },
+    "status": "online",
+    "lastUpdate": "2026-03-15T10:30:08Z"
+  },
+  {
+    "name": "Ananya Gupta",
+    "studentId": "STU006",
+    "location": {
+      "latitude": 11.8710,
+      "longitude": 78.1505
+    },
+    "status": "offline",
+    "lastUpdate": "2026-03-15T10:20:00Z"
+  },
+  {
+    "name": "Vikram Thakur",
+    "studentId": "STU007",
+    "location": {
+      "latitude": 11.8630,
+      "longitude": 78.1450
+    },
+    "status": "online",
+    "lastUpdate": "2026-03-15T10:30:03Z"
+  },
+  {
+    "name": "Nehal Rai",
+    "studentId": "STU008",
+    "location": {
+      "latitude": 11.8700,
+      "longitude": 78.1520
+    },
+    "status": "online",
+    "lastUpdate": "2026-03-15T10:30:06Z"
+  }
+]

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: 0.3s;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: white !important;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 50px;
+            color: white;
+            border: 4px solid #667eea;
+        }
+
+        .profile-section h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .profile-section p {
+            color: #999;
+            font-size: 14px;
+            margin: 3px 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: #f0f0f0;
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card i {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h5 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .student-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .student-table thead {
+            background: #f0f0f0;
+        }
+
+        .student-table th {
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            border: none;
+        }
+
+        .student-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-edit {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .form-section {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .success-message {
+            background: #4ecdc4;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error-message {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .student-table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">👨‍🏫 Teacher Portal</a>
+        <div style="color: white; margin-right: 20px; font-size: 14px;">
+            <i class="fas fa-user-circle"></i> Welcome, <span id="navTeacherName">Teacher</span>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-home"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="event.preventDefault(); logoutUser();" style="color: #ffd93d !important;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="sidebar">
+                <!-- Profile Section -->
+                <div class="profile-section">
+                    <div class="profile-img">👨‍🏫</div>
+                    <h4 id="sidebarTeacherName">Dr. Robert Wilson</h4>
+                    <p>Subject: Mathematics</p>
+                    <p>Class: 10-A, 10-B</p>
+                    <p>Experience: 8 Years</p>
+                </div>
+
+                <!-- Menu -->
+                <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#students" class="menu-item" onclick="showSection('students')">
+                    <i class="fas fa-users"></i> View Students
+                </a>
+                <a href="#update-student" class="menu-item" onclick="showSection('update-student')">
+                    <i class="fas fa-edit"></i> Update Student
+                </a>
+                <a href="#add-marks" class="menu-item" onclick="showSection('add-marks')">
+                    <i class="fas fa-star"></i> Add Marks
+                </a>
+                <a href="#classes" class="menu-item" onclick="showSection('classes')">
+                    <i class="fas fa-book"></i> My Classes
+                </a>
+                <a href="#gps-tracking" class="menu-item" onclick="showSection('gps-tracking')">
+                    <i class="fas fa-map-location-dot"></i> GPS Tracking
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="main-content">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Teacher Dashboard</h2>
+
+                <!-- Stats -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h5>Students</h5>
+                            <p>45</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h5>Classes</h5>
+                            <p>2</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <h5>Assignments</h5>
+                            <p>12</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h5>Attendance Rate</h5>
+                            <p>88%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <h4 class="section-title mt-5"><i class="fas fa-lightning-bolt"></i> Quick Actions</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px;">
+                            <h6><i class="fas fa-plus-circle"></i> Add New Student</h6>
+                            <p style="color: #666; margin: 10px 0;">Quickly add a new student to your class</p>
+                            <button class="btn-custom btn-sm" onclick="showSection('update-student')">Add Student</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px;">
+                            <h6><i class="fas fa-trophy"></i> Upload Marks</h6>
+                            <p style="color: #666; margin: 10px 0;">Upload or update student marks and grades</p>
+                            <button class="btn-custom btn-sm" onclick="showSection('add-marks')">Upload Marks</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <h4 class="section-title mt-5"><i class="fas fa-history"></i> Recent Activities</h4>
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 15px;">
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> Marks uploaded for Class 10-A (March 11, 2026)</p>
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> Attendance marked for 45 students (March 11, 2026)</p>
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> New assignment posted (March 10, 2026)</p>
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> Student profile updated - Raj Kumar (March 10, 2026)</p>
+                </div>
+            </div>
+
+            <!-- View Students Section -->
+            <div id="students" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-users"></i> View Students</h2>
+
+                <div style="margin-bottom: 20px;">
+                    <input type="text" id="searchStudent" placeholder="🔍 Search by name, roll number, or email..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Class</th>
+                                <th>Attendance</th>
+                                <th>Grade</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsList">
+                            <tr>
+                                <td>ST-001</td>
+                                <td>Rajesh Kumar</td>
+                                <td>rajesh.kumar@school.edu</td>
+                                <td>10-A</td>
+                                <td>94%</td>
+                                <td>A+</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editStudent('ST-001')"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete" onclick="deleteStudent('ST-001')"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-002</td>
+                                <td>Priya Singh</td>
+                                <td>priya.singh@school.edu</td>
+                                <td>10-A</td>
+                                <td>92%</td>
+                                <td>A</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editStudent('ST-002')"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete" onclick="deleteStudent('ST-002')"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-003</td>
+                                <td>Amit Verma</td>
+                                <td>amit.verma@school.edu</td>
+                                <td>10-A</td>
+                                <td>88%</td>
+                                <td>B+</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editStudent('ST-003')"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete" onclick="deleteStudent('ST-003')"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-004</td>
+                                <td>Neha Patel</td>
+                                <td>neha.patel@school.edu</td>
+                                <td>10-B</td>
+                                <td>96%</td>
+                                <td>A+</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editStudent('ST-004')"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete" onclick="deleteStudent('ST-004')"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-005</td>
+                                <td>Vikram Nair</td>
+                                <td>vikram.nair@school.edu</td>
+                                <td>10-B</td>
+                                <td>85%</td>
+                                <td>B</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editStudent('ST-005')"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete" onclick="deleteStudent('ST-005')"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Update Student Section -->
+            <div id="update-student" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-edit"></i> Update/Add Student</h2>
+
+                <div id="successMsg" class="success-message">
+                    <i class="fas fa-check-circle"></i> Student updated successfully!
+                </div>
+                <div id="errorMsg" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> Error updating student. Please try again.
+                </div>
+
+                <div class="form-section">
+                    <form id="studentForm" onsubmit="submitStudentForm(event)">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="studentName">Full Name</label>
+                                    <input type="text" id="studentName" name="name" placeholder="Enter student name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="studentRoll">Roll Number</label>
+                                    <input type="text" id="studentRoll" name="roll" placeholder="e.g., ST-001" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="studentEmail">Email</label>
+                                    <input type="email" id="studentEmail" name="email" placeholder="student@school.edu" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="studentPhone">Phone</label>
+                                    <input type="tel" id="studentPhone" name="phone" placeholder="+91 XXXXX XXXXX">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="studentClass">Class</label>
+                                    <select id="studentClass" name="class" required>
+                                        <option value="">Select Class</option>
+                                        <option value="10-A">10-A</option>
+                                        <option value="10-B">10-B</option>
+                                        <option value="11-A">11-A</option>
+                                        <option value="11-B">11-B</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="studentDOB">Date of Birth</label>
+                                    <input type="date" id="studentDOB" name="dob">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentAddress">Address</label>
+                            <textarea id="studentAddress" name="address" placeholder="Enter student address" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentParent">Parent/Guardian Name</label>
+                            <input type="text" id="studentParent" name="parent" placeholder="Enter parent/guardian name">
+                        </div>
+
+                        <button type="submit" class="btn-custom"><i class="fas fa-save"></i> Save Student</button>
+                        <button type="reset" class="btn-custom" style="background: #999;"><i class="fas fa-redo"></i> Reset</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Add Marks Section -->
+            <div id="add-marks" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-star"></i> Add/Update Marks</h2>
+
+                <div id="marksSuccessMsg" class="success-message">
+                    <i class="fas fa-check-circle"></i> Marks saved successfully!
+                </div>
+
+                <div class="form-section">
+                    <form id="marksForm" onsubmit="submitMarksForm(event)">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="marksClass">Select Class</label>
+                                    <select id="marksClass" name="class" onchange="loadStudentsForMarks()" required>
+                                        <option value="">Select Class</option>
+                                        <option value="10-A">10-A</option>
+                                        <option value="10-B">10-B</option>
+                                        <option value="11-A">11-A</option>
+                                        <option value="11-B">11-B</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="marksExam">Exam/Assessment</label>
+                                    <select id="marksExam" name="exam" required>
+                                        <option value="">Select Exam</option>
+                                        <option value="midterm">Mid Term</option>
+                                        <option value="final">Final</option>
+                                        <option value="assignment">Assignment</option>
+                                        <option value="quiz">Quiz</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="marksStudent">Student</label>
+                                    <select id="marksStudent" name="student" required>
+                                        <option value="">Select Student</option>
+                                        <option value="ST-001">Rajesh Kumar</option>
+                                        <option value="ST-002">Priya Singh</option>
+                                        <option value="ST-003">Amit Verma</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="marksObtained">Marks Obtained</label>
+                                    <input type="number" id="marksObtained" name="marks" placeholder="Enter marks" max="100" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marksGrade">Grade</label>
+                            <select id="marksGrade" name="grade" required>
+                                <option value="">Select Grade</option>
+                                <option value="A+">A+ (90-100)</option>
+                                <option value="A">A (80-89)</option>
+                                <option value="B+">B+ (70-79)</option>
+                                <option value="B">B (60-69)</option>
+                                <option value="C">C (Below 60)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marksRemarks">Remarks (Optional)</label>
+                            <textarea id="marksRemarks" name="remarks" placeholder="Add any remarks about the student's performance" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-custom"><i class="fas fa-upload"></i> Save Marks</button>
+                    </form>
+                </div>
+
+                <!-- Marks History -->
+                <h4 class="section-title mt-5"><i class="fas fa-history"></i> Recent Marks</h4>
+                <div class="table-responsive">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Exam</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rajesh Kumar</td>
+                                <td>10-A</td>
+                                <td>Mid Term</td>
+                                <td>92/100</td>
+                                <td><span class="badge-custom">A+</span></td>
+                                <td>March 10, 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Priya Singh</td>
+                                <td>10-A</td>
+                                <td>Mid Term</td>
+                                <td>88/100</td>
+                                <td><span class="badge-custom">A</span></td>
+                                <td>March 10, 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Amit Verma</td>
+                                <td>10-A</td>
+                                <td>Assignment</td>
+                                <td>78/100</td>
+                                <td><span class="badge-custom">B+</span></td>
+                                <td>March 9, 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Classes Section -->
+            <div id="classes" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-book"></i> My Classes</h2>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 25px; margin-bottom: 20px;">
+                            <h5 style="margin-bottom: 15px;"><i class="fas fa-graduation-cap"></i> Class 10-A</h5>
+                            <p style="margin: 8px 0;"><strong>Students:</strong> 25</p>
+                            <p style="margin: 8px 0;"><strong>Time:</strong> 8:00 AM - 9:00 AM</p>
+                            <p style="margin: 8px 0;"><strong>Room:</strong> 201</p>
+                            <p style="margin: 8px 0;"><strong>Attendance Rate:</strong> 90%</p>
+                            <button class="btn-custom" style="margin-top: 15px; background: white; color: #667eea;">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 25px; margin-bottom: 20px;">
+                            <h5 style="margin-bottom: 15px;"><i class="fas fa-graduation-cap"></i> Class 10-B</h5>
+                            <p style="margin: 8px 0;"><strong>Students:</strong> 20</p>
+                            <p style="margin: 8px 0;"><strong>Time:</strong> 9:00 AM - 10:00 AM</p>
+                            <p style="margin: 8px 0;"><strong>Room:</strong> 204</p>
+                            <p style="margin: 8px 0;"><strong>Attendance Rate:</strong> 86%</p>
+                            <button class="btn-custom" style="margin-top: 15px; background: white; color: #667eea;">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="section-title mt-5"><i class="fas fa-checklist"></i> Assignments & Assessments</h4>
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 20px;">
+                    <div style="border-left: 4px solid #4ecdc4; padding: 15px; background: white; border-radius: 8px; margin-bottom: 15px;">
+                        <h6 style="color: #333;"><i class="fas fa-assignment"></i> Assignment: Polynomial Expressions</h6>
+                        <p style="color: #666; margin: 8px 0;">Class: 10-A | Due: March 15, 2026</p>
+                        <p style="color: #666; margin: 8px 0;">Submitted: 22/25 students</p>
+                    </div>
+
+                    <div style="border-left: 4px solid #667eea; padding: 15px; background: white; border-radius: 8px; margin-bottom: 15px;">
+                        <h6 style="color: #333;"><i class="fas fa-file-pdf"></i> Quiz: Quadratic Equations</h6>
+                        <p style="color: #666; margin: 8px 0;">Class: 10-B | Date: March 12, 2026</p>
+                        <p style="color: #666; margin: 8px 0;">Completed: 20/20 students</p>
+                    </div>
+
+                    <div style="border-left: 4px solid #ffd93d; padding: 15px; background: white; border-radius: 8px;">
+                        <h6 style="color: #333;"><i class="fas fa-bookmark"></i> Project: Real-world Math Applications</h6>
+                        <p style="color: #666; margin: 8px 0;">Class: 10-A & 10-B | Due: March 30, 2026</p>
+                        <p style="color: #666; margin: 8px 0;">In Progress</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GPS Tracking Section -->
+            <div id="gps-tracking" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-map-location-dot"></i> Student GPS Tracking</h2>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-satellite"></i>
+                            <h5>Total Students</h5>
+                            <p id="trackingTotalStudents">0</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h5>Online (Tracked)</h5>
+                            <p id="trackingOnlineCount">0</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-times-circle"></i>
+                            <h5>Offline</h5>
+                            <p id="trackingOfflineCount">0</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h5>Last Update</h5>
+                            <p id="trackingLastUpdate" style="font-size: 14px;">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                    <h5 class="mb-3"><i class="fas fa-map"></i> Student Location Tracking</h5>
+                    <p style="color: #666; margin-bottom: 15px;">
+                        <strong>Note:</strong> Click on the button below to open the real-time GPS tracking dashboard in a new window.
+                    </p>
+                    <a href="tracking-dashboard.html" target="_blank" class="btn-custom" style="display: inline-block; text-decoration: none;">
+                        <i class="fas fa-external-link-alt"></i> Open Tracking Dashboard
+                    </a>
+                </div>
+
+                <h4 class="section-title mt-5"><i class="fas fa-list"></i> Student Locations</h4>
+                <div class="table-responsive">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>ID</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                                <th>Status</th>
+                                <th>Last Update</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gpsStudentsList">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 30px;">
+                                    <span style="color: #999;">Loading student locations...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tracking Client
+    class GPSTrackingClient {
+        constructor() {
+            this.serverUrl = 'http://localhost:3000';
+            this.students = [];
+            this.updateInterval = null;
+        }
+
+        async fetchStudents() {
+            try {
+                const response = await fetch(`${this.serverUrl}/api/students`);
+                if (!response.ok) throw new Error('Failed to fetch');
+                this.students = await response.json();
+                this.updateTrackingUI();
+            } catch (error) {
+                console.error('Error fetching students:', error);
+                this.updateTrackingUI(true);
+            }
+        }
+
+        updateTrackingUI(error = false) {
+            document.getElementById('trackingTotalStudents').textContent = this.students.length;
+            
+            const online = this.students.filter(s => s.status === 'online').length;
+            const offline = this.students.filter(s => s.status === 'offline').length;
+            
+            document.getElementById('trackingOnlineCount').textContent = online;
+            document.getElementById('trackingOfflineCount').textContent = offline;
+            document.getElementById('trackingLastUpdate').textContent = new Date().toLocaleTimeString();
+
+            if (!error) {
+                this.updateLocationTable();
+            }
+        }
+
+        updateLocationTable() {
+            const tbody = document.getElementById('gpsStudentsList');
+            
+            if (this.students.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px;">
+                            <span style="color: #999;">No students found. Make sure the server is running.</span>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = this.students.map(student => `
+                <tr>
+                    <td>${student.name}</td>
+                    <td><strong>${student.studentId}</strong></td>
+                    <td><code style="background: #f0f0f0; padding: 4px 8px; border-radius: 4px;">${student.location.latitude.toFixed(4)}</code></td>
+                    <td><code style="background: #f0f0f0; padding: 4px 8px; border-radius: 4px;">${student.location.longitude.toFixed(4)}</code></td>
+                    <td>
+                        <span class="badge-custom" style="background: ${student.status === 'online' ? '#4ecdc4' : '#ff6b6b'};">
+                            <i class="fas fa-circle"></i> ${student.status.toUpperCase()}
+                        </span>
+                    </td>
+                    <td>${new Date(student.lastUpdate).toLocaleTimeString()}</td>
+                    <td>
+                        <button class="btn-edit" onclick="openStudentLocation('${student.studentId}', ${student.location.latitude}, ${student.location.longitude})">
+                            <i class="fas fa-map-pin"></i> View
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    }
+
+    const gpsClient = new GPSTrackingClient();
+
+    function openStudentLocation(studentId, lat, lon) {
+        alert(`Student ${studentId}\nLocation: ${lat.toFixed(4)}, ${lon.toFixed(4)}\n\nOpen Tracking Dashboard for detailed map view.`);
+    }
+
+    function initializeGPSTracking() {
+        gpsClient.fetchStudents();
+        // Auto-refresh every 5 seconds
+        gpsClient.updateInterval = setInterval(() => {
+            gpsClient.fetchStudents();
+        }, 5000);
+    }
+
+    // Start tracking when GPS section is opened
+    document.addEventListener('DOMContentLoaded', function() {
+        loadTeacherData();
+        initializeGPSTracking();
+    });
+
+
+    function submitStudentForm(event) {
+        event.preventDefault();
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+        
+        errorMsg.style.display = 'none';
+        successMsg.style.display = 'block';
+        
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+            document.getElementById('studentForm').reset();
+        }, 3000);
+    }
+
+    function submitMarksForm(event) {
+        event.preventDefault();
+        const marksSuccessMsg = document.getElementById('marksSuccessMsg');
+        
+        marksSuccessMsg.style.display = 'block';
+        
+        setTimeout(() => {
+            marksSuccessMsg.style.display = 'none';
+            document.getElementById('marksForm').reset();
+        }, 3000);
+    }
+
+    function editStudent(rollNo) {
+        alert('Edit student: ' + rollNo);
+        showSection('update-student');
+    }
+
+    function deleteStudent(rollNo) {
+        if (confirm('Are you sure you want to delete this student?')) {
+            alert('Student deleted: ' + rollNo);
+        }
+    }
+
+    function loadStudentsForMarks() {
+        console.log('Loading students for class');
+    }
+
+    function logoutUser() {
+        if (confirm("Are you sure you want to logout?")) {
+            localStorage.removeItem("userLoggedIn");
+            document.body.style.opacity = "0";
+            document.body.style.transition = "opacity 0.5s ease";
+            
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 500);
+        }
+    }
+
+    function showSection(sectionId) {
+        const sections = ['dashboard', 'students', 'update-student', 'add-marks', 'classes', 'gps-tracking'];
+        
+        sections.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.style.display = 'none';
+        });
+
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) selectedSection.style.display = 'block';
+
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        if (event && event.target) {
+            const menuItem = event.target.closest('.menu-item');
+            if (menuItem) menuItem.classList.add('active');
+        }
+    }
+
+    function loadTeacherData() {
+        const userData = localStorage.getItem("userLoggedIn");
+        
+        if (!userData) {
+            // Allow demo mode - don't redirect
+            console.log("Demo mode: No user logged in");
+            return;
+        }
+
+        const user = JSON.parse(userData);
+        const teacherName = user.studentName || "Teacher";
+        
+        document.getElementById('navTeacherName').textContent = teacherName;
+        document.getElementById('sidebarTeacherName').textContent = teacherName;
+        
+        console.log("Teacher logged in:", user);
+    }
+
+    window.addEventListener('load', function() {
+        loadTeacherData();
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

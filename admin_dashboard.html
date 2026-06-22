@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: 0.3s;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: white !important;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 50px;
+            color: white;
+            border: 4px solid #667eea;
+        }
+
+        .profile-section h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .profile-section p {
+            color: #999;
+            font-size: 14px;
+            margin: 3px 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: #f0f0f0;
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card i {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h5 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .data-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .data-table thead {
+            background: #f0f0f0;
+        }
+
+        .data-table th {
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            border: none;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-edit {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .form-section {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .success-message {
+            background: #4ecdc4;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error-message {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .class-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .class-card h5 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .class-card p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .data-table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">👨‍💼 Admin Dashboard</a>
+        <div style="color: white; margin-right: 20px; font-size: 14px;">
+            <i class="fas fa-user-circle"></i> Welcome, <span id="navAdminName">Admin</span>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-home"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="event.preventDefault(); logoutUser();" style="color: #ffd93d !important;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="sidebar">
+                <!-- Profile Section -->
+                <div class="profile-section">
+                    <div class="profile-img">👨‍💼</div>
+                    <h4 id="sidebarAdminName">Dr. Principal</h4>
+                    <p>School Administrator</p>
+                    <p>Experience: 15 Years</p>
+                </div>
+
+                <!-- Menu -->
+                <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#students" class="menu-item" onclick="showSection('students')">
+                    <i class="fas fa-users"></i> View Students
+                </a>
+                <a href="#add-student" class="menu-item" onclick="showSection('add-student')">
+                    <i class="fas fa-user-plus"></i> Add Student
+                </a>
+                <a href="#teachers" class="menu-item" onclick="showSection('teachers')">
+                    <i class="fas fa-chalkboard-user"></i> View Teachers
+                </a>
+                <a href="#add-teacher" class="menu-item" onclick="showSection('add-teacher')">
+                    <i class="fas fa-user-tie"></i> Add Teacher
+                </a>
+                <a href="#classes" class="menu-item" onclick="showSection('classes')">
+                    <i class="fas fa-book"></i> Manage Classes
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="main-content">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
+
+                <!-- Stats -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h5>Total Students</h5>
+                            <p>250</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-chalkboard-user"></i>
+                            <h5>Total Teachers</h5>
+                            <p>35</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h5>Total Classes</h5>
+                            <p>12</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-building"></i>
+                            <h5>Total Rooms</h5>
+                            <p>15</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <h4 class="section-title mt-5"><i class="fas fa-info-circle"></i> System Overview</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; text-align: center;">
+                            <h6><i class="fas fa-graduation-cap"></i> Active Students</h6>
+                            <p style="font-size: 24px; color: #667eea; font-weight: bold; margin: 10px 0;">245</p>
+                            <p style="color: #999; font-size: 12px;">Enrolled in current session</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; text-align: center;">
+                            <h6><i class="fas fa-user-check"></i> Active Teachers</h6>
+                            <p style="font-size: 24px; color: #667eea; font-weight: bold; margin: 10px 0;">33</p>
+                            <p style="color: #999; font-size: 12px;">Currently teaching</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; text-align: center;">
+                            <h6><i class="fas fa-calendar-check"></i> Avg. Attendance</h6>
+                            <p style="font-size: 24px; color: #667eea; font-weight: bold; margin: 10px 0;">89%</p>
+                            <p style="color: #999; font-size: 12px;">Across all classes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <h4 class="section-title mt-5"><i class="fas fa-history"></i> Recent Activities</h4>
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 15px;">
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> New student registered - Arjun Sharma (March 11, 2026)</p>
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> Teacher assigned - Ms. Priya Sharma to Class 11-A (March 10, 2026)</p>
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> New class created - 12-Science (March 9, 2026)</p>
+                    <p style="color: #666; margin: 8px 0;"><strong>✓</strong> Student profile updated - Raj Kumar (March 8, 2026)</p>
+                </div>
+            </div>
+
+            <!-- View Students Section -->
+            <div id="students" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-users"></i> View All Students</h2>
+
+                <div style="margin-bottom: 20px;">
+                    <input type="text" id="searchStudent" placeholder="🔍 Search students..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsList">
+                            <tr>
+                                <td>ST-001</td>
+                                <td>Rajesh Kumar</td>
+                                <td>rajesh@school.edu</td>
+                                <td>10-A</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-002</td>
+                                <td>Priya Singh</td>
+                                <td>priya@school.edu</td>
+                                <td>10-A</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-003</td>
+                                <td>Amit Verma</td>
+                                <td>amit@school.edu</td>
+                                <td>10-B</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ST-004</td>
+                                <td>Neha Patel</td>
+                                <td>neha@school.edu</td>
+                                <td>11-A</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Student Section -->
+            <div id="add-student" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-user-plus"></i> Add New Student</h2>
+
+                <div id="studentSuccessMsg" class="success-message">
+                    <i class="fas fa-check-circle"></i> Student added successfully!
+                </div>
+
+                <div class="form-section">
+                    <form id="addStudentForm" onsubmit="submitAddStudentForm(event)">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentName">Full Name <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="addStudentName" name="name" placeholder="Enter full name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentRoll">Roll Number <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="addStudentRoll" name="roll" placeholder="e.g., ST-XXX" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentEmail">Email <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="email" id="addStudentEmail" name="email" placeholder="student@school.edu" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentPhone">Phone</label>
+                                    <input type="tel" id="addStudentPhone" name="phone" placeholder="+91 XXXXX XXXXX">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentClass">Class <span style="color: #ff6b6b;">*</span></label>
+                                    <select id="addStudentClass" name="class" required>
+                                        <option value="">Select Class</option>
+                                        <option value="10-A">10-A</option>
+                                        <option value="10-B">10-B</option>
+                                        <option value="11-A">11-A</option>
+                                        <option value="11-B">11-B</option>
+                                        <option value="12-Science">12-Science</option>
+                                        <option value="12-Commerce">12-Commerce</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentDOB">Date of Birth <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="date" id="addStudentDOB" name="dob" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentGender">Gender <span style="color: #ff6b6b;">*</span></label>
+                                    <select id="addStudentGender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addStudentParent">Parent Name <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="addStudentParent" name="parent" placeholder="Enter parent/guardian name" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addStudentAddress">Address</label>
+                            <textarea id="addStudentAddress" name="address" placeholder="Enter student address" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-custom"><i class="fas fa-save"></i> Add Student</button>
+                        <button type="reset" class="btn-custom" style="background: #999;"><i class="fas fa-redo"></i> Reset</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- View Teachers Section -->
+            <div id="teachers" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-chalkboard-user"></i> View All Teachers</h2>
+
+                <div style="margin-bottom: 20px;">
+                    <input type="text" id="searchTeacher" placeholder="🔍 Search teachers..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Teacher ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Classes Assigned</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersList">
+                            <tr>
+                                <td>TR-001</td>
+                                <td>Dr. Robert Wilson</td>
+                                <td>robert@school.edu</td>
+                                <td>Mathematics</td>
+                                <td>10-A, 10-B</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>TR-002</td>
+                                <td>Ms. Sarah Johnson</td>
+                                <td>sarah@school.edu</td>
+                                <td>English</td>
+                                <td>10-A, 11-A</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>TR-003</td>
+                                <td>Prof. Michael Brown</td>
+                                <td>michael@school.edu</td>
+                                <td>Science</td>
+                                <td>10-B, 11-B</td>
+                                <td><span class="badge-custom">Active</span></td>
+                                <td>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Teacher Section -->
+            <div id="add-teacher" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-user-tie"></i> Add New Teacher</h2>
+
+                <div id="teacherSuccessMsg" class="success-message">
+                    <i class="fas fa-check-circle"></i> Teacher added successfully!
+                </div>
+
+                <div class="form-section">
+                    <form id="addTeacherForm" onsubmit="submitAddTeacherForm(event)">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherName">Full Name <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="addTeacherName" name="name" placeholder="Enter full name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherID">Teacher ID <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="addTeacherID" name="id" placeholder="e.g., TR-XXX" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherEmail">Email <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="email" id="addTeacherEmail" name="email" placeholder="teacher@school.edu" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherPhone">Phone <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="tel" id="addTeacherPhone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherSubject">Subject <span style="color: #ff6b6b;">*</span></label>
+                                    <select id="addTeacherSubject" name="subject" required>
+                                        <option value="">Select Subject</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="English">English</option>
+                                        <option value="Science">Science</option>
+                                        <option value="History">History</option>
+                                        <option value="Geography">Geography</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Physical Education">Physical Education</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherQualification">Qualification <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="addTeacherQualification" name="qualification" placeholder="e.g., B.Sc, M.A" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherExperience">Experience (Years) <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="number" id="addTeacherExperience" name="experience" placeholder="e.g., 5" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="addTeacherDOB">Date of Birth <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="date" id="addTeacherDOB" name="dob" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addTeacherAddress">Address</label>
+                            <textarea id="addTeacherAddress" name="address" placeholder="Enter teacher address" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-custom"><i class="fas fa-save"></i> Add Teacher</button>
+                        <button type="reset" class="btn-custom" style="background: #999;"><i class="fas fa-redo"></i> Reset</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Manage Classes Section -->
+            <div id="classes" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-book"></i> Manage Classes</h2>
+
+                <button class="btn-custom" style="margin-bottom: 20px;" onclick="showAddClassForm()"><i class="fas fa-plus"></i> Add New Class</button>
+
+                <!-- Add Class Form (Hidden) -->
+                <div id="addClassForm" style="display: none;" class="form-section">
+                    <h5>Create New Class</h5>
+                    <form onsubmit="submitAddClassForm(event)">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="className">Class Name <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="className" name="name" placeholder="e.g., 10-A" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="classCapacity">Student Capacity <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="number" id="classCapacity" name="capacity" placeholder="e.g., 30" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="classRoom">Room No <span style="color: #ff6b6b;">*</span></label>
+                                    <input type="text" id="classRoom" name="room" placeholder="e.g., 201" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="classTeacher">Class Teacher <span style="color: #ff6b6b;">*</span></label>
+                                    <select id="classTeacher" name="teacher" required>
+                                        <option value="">Select Teacher</option>
+                                        <option value="TR-001">Dr. Robert Wilson</option>
+                                        <option value="TR-002">Ms. Sarah Johnson</option>
+                                        <option value="TR-003">Prof. Michael Brown</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-custom"><i class="fas fa-save"></i> Create Class</button>
+                        <button type="button" class="btn-custom" style="background: #999;" onclick="hideAddClassForm()"><i class="fas fa-times"></i> Cancel</button>
+                    </form>
+                </div>
+
+                <!-- Classes List -->
+                <div class="row" id="classesList">
+                    <div class="col-md-6">
+                        <div class="class-card">
+                            <h5><i class="fas fa-graduation-cap"></i> Class 10-A</h5>
+                            <p><strong>Teacher:</strong> Dr. Robert Wilson</p>
+                            <p><strong>Students:</strong> 25/30</p>
+                            <p><strong>Room:</strong> 201</p>
+                            <button class="btn-edit" style="width: 48%; margin-top: 10px;"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn-delete" style="width: 48%; margin-top: 10px;"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="class-card">
+                            <h5><i class="fas fa-graduation-cap"></i> Class 10-B</h5>
+                            <p><strong>Teacher:</strong> Ms. Sarah Johnson</p>
+                            <p><strong>Students:</strong> 28/30</p>
+                            <p><strong>Room:</strong> 204</p>
+                            <button class="btn-edit" style="width: 48%; margin-top: 10px;"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn-delete" style="width: 48%; margin-top: 10px;"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="class-card">
+                            <h5><i class="fas fa-graduation-cap"></i> Class 11-A</h5>
+                            <p><strong>Teacher:</strong> Prof. Michael Brown</p>
+                            <p><strong>Students:</strong> 22/30</p>
+                            <p><strong>Room:</strong> 206</p>
+                            <button class="btn-edit" style="width: 48%; margin-top: 10px;"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn-delete" style="width: 48%; margin-top: 10px;"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="class-card">
+                            <h5><i class="fas fa-graduation-cap"></i> Class 11-B</h5>
+                            <p><strong>Teacher:</strong> Dr. Robert Wilson</p>
+                            <p><strong>Students:</strong> 26/30</p>
+                            <p><strong>Room:</strong> 208</p>
+                            <button class="btn-edit" style="width: 48%; margin-top: 10px;"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn-delete" style="width: 48%; margin-top: 10px;"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load admin data from localStorage
+    function loadAdminData() {
+        const userData = localStorage.getItem("userLoggedIn");
+        
+        if (!userData) {
+            window.location.href = "index.html";
+            return;
+        }
+
+        const user = JSON.parse(userData);
+        const adminName = user.studentName || "Admin";
+        
+        document.getElementById('navAdminName').textContent = adminName;
+        document.getElementById('sidebarAdminName').textContent = adminName;
+        
+        console.log("Admin logged in:", user);
+    }
+
+    function showSection(sectionId) {
+        const sections = ['dashboard', 'students', 'add-student', 'teachers', 'add-teacher', 'classes'];
+        sections.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.style.display = 'none';
+        });
+
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) selectedSection.style.display = 'block';
+
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        if (event && event.target) {
+            const menuItem = event.target.closest('.menu-item');
+            if (menuItem) menuItem.classList.add('active');
+        }
+    }
+
+    function submitAddStudentForm(event) {
+        event.preventDefault();
+        const successMsg = document.getElementById('studentSuccessMsg');
+        successMsg.style.display = 'block';
+        
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+            document.getElementById('addStudentForm').reset();
+        }, 3000);
+    }
+
+    function submitAddTeacherForm(event) {
+        event.preventDefault();
+        const successMsg = document.getElementById('teacherSuccessMsg');
+        successMsg.style.display = 'block';
+        
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+            document.getElementById('addTeacherForm').reset();
+        }, 3000);
+    }
+
+    function showAddClassForm() {
+        document.getElementById('addClassForm').style.display = 'block';
+    }
+
+    function hideAddClassForm() {
+        document.getElementById('addClassForm').style.display = 'none';
+    }
+
+    function submitAddClassForm(event) {
+        event.preventDefault();
+        alert('Class created successfully!');
+        hideAddClassForm();
+    }
+
+    function logoutUser() {
+        if (confirm("Are you sure you want to logout?")) {
+            localStorage.removeItem("userLoggedIn");
+            document.body.style.opacity = "0";
+            document.body.style.transition = "opacity 0.5s ease";
+            
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 500);
+        }
+    }
+
+    window.addEventListener('load', function() {
+        loadAdminData();
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

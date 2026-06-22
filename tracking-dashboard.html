@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student GPS Tracking Dashboard</title>
+    
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .container-main {
+            display: flex;
+            height: calc(100vh - 100px);
+            gap: 15px;
+            padding: 15px;
+            max-width: 100%;
+        }
+
+        .map-container {
+            flex: 3;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .sidebar-tracking {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .student-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-direction: column;
+        }
+
+        .student-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+
+        .student-item.active {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding-left: 12px;
+        }
+
+        .student-name {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .student-id {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .student-location {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .status-badge.status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.status-idle {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .stats-container {
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-item {
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .controls {
+            padding: 15px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-custom {
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-refresh {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-refresh:hover {
+            background: #5568d3;
+        }
+
+        .btn-clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #c82333;
+        }
+
+        .location-info {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .location-info-title {
+            font-weight: bold;
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .location-detail {
+            font-size: 11px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .location-detail span {
+            font-family: monospace;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        .leaflet-popup-content {
+            font-size: 12px !important;
+        }
+
+        .student-count {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .count-badge {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .loading-spinner.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container-main {
+                flex-direction: column;
+            }
+
+            .map-container {
+                flex: 2;
+                min-height: 400px;
+            }
+
+            .sidebar-tracking {
+                flex: 1;
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>
+            <i class="fas fa-map-location-dot"></i> Student GPS Tracking System
+        </h1>
+        <p>Real-time Location Monitoring Dashboard</p>
+    </div>
+
+    <div class="container-main">
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+
+        <!-- Sidebar with Student List -->
+        <div class="sidebar-tracking">
+            <div class="sidebar-header">
+                <i class="fas fa-users"></i> Active Students
+            </div>
+
+            <div class="controls">
+                <div class="btn-group-custom">
+                    <button class="btn-custom btn-refresh" onclick="refreshData()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                    <button class="btn-custom btn-clear" onclick="clearSelection()">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">Total Students:</span>
+                    <span class="stat-value" id="totalStudents">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Online:</span>
+                    <span class="stat-value" style="color: #28a745;" id="onlineCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Offline:</span>
+                    <span class="stat-value" style="color: #dc3545;" id="offlineCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Last Update:</span>
+                    <span class="stat-value" id="lastUpdate">-</span>
+                </div>
+            </div>
+
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner-border spinner-border-sm" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p>Updating locations...</p>
+            </div>
+
+            <div id="studentList"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Socket.IO/4.5.4/socket.io.min.js"></script>
+
+    <script>
+        let map;
+        let markers = {};
+        let currentSelectedStudent = null;
+        let socket;
+
+        // Initialize Map
+        function initMap() {
+            map = L.map('map').setView([11.8664, 78.1460], 12);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+        }
+
+        // Fetch students data from server
+        async function fetchStudents() {
+            try {
+                showLoading(true);
+                const response = await fetch('http://localhost:3000/api/students');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const students = await response.json();
+                
+                // Ensure all students have status field
+                const processedStudents = students.map(student => ({
+                    ...student,
+                    status: student.status || 'online',
+                    location: student.location || { latitude: 11.8664, longitude: 78.1460 },
+                    lastUpdate: student.lastUpdate || new Date().toISOString()
+                }));
+                
+                console.log('Fetched students:', processedStudents);
+                displayStudents(processedStudents);
+                updateStats(processedStudents);
+                showLoading(false);
+            } catch (error) {
+                console.error('Error fetching students:', error);
+                showLoading(false);
+                
+                // Show error message
+                const listContainer = document.getElementById('studentList');
+                listContainer.innerHTML = `<div style="padding: 20px; color: #dc3545; text-align: center;">
+                    <i class="fas fa-exclamation-circle"></i><br>
+                    Error loading data. Make sure the server is running!<br>
+                    <small>Run: npm start</small>
+                </div>`;
+            }
+        }
+
+        // Display students on map and list
+        function displayStudents(students) {
+            // Clear existing markers
+            Object.values(markers).forEach(marker => map.removeLayer(marker));
+            markers = {};
+
+            // Clear student list
+            const listContainer = document.getElementById('studentList');
+            listContainer.innerHTML = '';
+
+            students.forEach((student, index) => {
+                // Add marker on map
+                const lat = student.location.latitude;
+                const lon = student.location.longitude;
+                const status = student.status || 'offline';
+
+                const marker = L.marker([lat, lon], {
+                    icon: L.divIcon({
+                        className: `custom-marker status-${status}`,
+                        html: `<div class="marker-content"><i class="fas fa-map-pin"></i></div>`,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40]
+                    })
+                }).addTo(map);
+
+                marker.bindPopup(`
+                    <strong>${student.name}</strong><br>
+                    ID: ${student.studentId}<br>
+                    Latitude: ${lat.toFixed(4)}<br>
+                    Longitude: ${lon.toFixed(4)}<br>
+                    Status: ${status}<br>
+                    Updated: ${new Date(student.lastUpdate).toLocaleTimeString()}
+                `);
+
+                markers[student.studentId] = marker;
+
+                // Add to list
+                const listItem = document.createElement('div');
+                listItem.className = 'student-item';
+                listItem.onclick = () => selectStudent(student);
+                
+                // Ensure status is set correctly
+                const displayStatus = (student.status || 'offline').toLowerCase();
+                
+                listItem.innerHTML = `
+                    <div class="student-name">${student.name}</div>
+                    <div class="student-id">ID: ${student.studentId}</div>
+                    <div class="student-location">
+                        <i class="fas fa-map-marker-alt"></i> ${lat.toFixed(4)}, ${lon.toFixed(4)}
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <span class="status-badge status-${displayStatus}">
+                            <i class="fas fa-circle"></i> ${displayStatus.toUpperCase()}
+                        </span>
+                    </div>
+                `;
+
+                listContainer.appendChild(listItem);
+            });
+
+            // Add styling for markers
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .custom-marker {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                    border-radius: 50% !important;
+                    display: flex !important;
+                    justify-content: center !important;
+                    align-items: center !important;
+                    color: white !important;
+                    font-size: 18px !important;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+                }
+                .status-online .custom-marker {
+                    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+                }
+                .status-offline .custom-marker {
+                    background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Select student and show details
+        function selectStudent(student) {
+            currentSelectedStudent = student;
+
+            // Update active state
+            document.querySelectorAll('.student-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.student-item').classList.add('active');
+
+            // Pan map to marker
+            const lat = student.location.latitude;
+            const lon = student.location.longitude;
+            map.setView([lat, lon], 15);
+            markers[student.studentId].openPopup();
+        }
+
+        // Update statistics
+        function updateStats(students) {
+            document.getElementById('totalStudents').textContent = students.length;
+
+            const online = students.filter(s => s.status === 'online').length;
+            const offline = students.filter(s => s.status === 'offline').length;
+
+            document.getElementById('onlineCount').textContent = online;
+            document.getElementById('offlineCount').textContent = offline;
+
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = now.toLocaleTimeString();
+        }
+
+        // Refresh data
+        function refreshData() {
+            fetchStudents();
+        }
+
+        // Clear selection
+        function clearSelection() {
+            document.querySelectorAll('.student-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            currentSelectedStudent = null;
+            map.setView([11.8664, 78.1460], 12);
+        }
+
+        // Show/hide loading
+        function showLoading(show) {
+            const spinner = document.getElementById('loadingSpinner');
+            if (show) {
+                spinner.classList.add('show');
+            } else {
+                spinner.classList.remove('show');
+            }
+        }
+
+        // Initialize app
+        window.addEventListener('load', () => {
+            initMap();
+            fetchStudents();
+
+            // Auto-refresh every 5 seconds
+            setInterval(fetchStudents, 5000);
+        });
+    </script>
+
+    <style>
+        .marker-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: 0.3s;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: white !important;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 50px;
+            color: white;
+            border: 4px solid #667eea;
+        }
+
+        .profile-section h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .profile-section p {
+            color: #999;
+            font-size: 14px;
+            margin: 3px 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: #f0f0f0;
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card i {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h5 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .course-card h6 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .course-card .progress {
+            height: 6px;
+            border-radius: 3px;
+            background: #f0f0f0;
+        }
+
+        .course-card .progress-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .announcement-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd93d;
+        }
+
+        .announcement-card h6 {
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .announcement-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .announcement-date {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .grades-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .grades-table thead {
+            background: #f0f0f0;
+        }
+
+        .grades-table th {
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            border: none;
+        }
+
+        .grades-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">📚 Student Portal</a>
+        <div style="color: white; margin-right: 20px; font-size: 14px;">
+            <i class="fas fa-user-circle"></i> Welcome, <span id="navUserName" data-user-name>Guest</span>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-home"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-user"></i> Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="event.preventDefault(); logoutUser();" style="color: #ffd93d !important;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="sidebar">
+                <!-- Profile Section -->
+                <div class="profile-section">
+                    <div class="profile-img">👨‍🎓</div>
+                    <h4>John Doe</h4>
+                    <p>Roll No: ST-2024-001</p>
+                    <p>Class: 10-A</p>
+                    <p>Session: 2024-2025</p>
+                </div>
+
+                <!-- Menu -->
+                <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#profile" class="menu-item" onclick="showSection('profile')">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="#courses" class="menu-item" onclick="showSection('courses')">
+                    <i class="fas fa-book"></i> My Courses
+                </a>
+                <a href="#timetable" class="menu-item" onclick="showSection('timetable')">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="#attendance" class="menu-item" onclick="showSection('attendance')">
+                    <i class="fas fa-check-circle"></i> Attendance
+                </a>
+                <a href="#grades" class="menu-item" onclick="showSection('grades')">
+                    <i class="fas fa-star"></i> Marks
+                </a>
+                <a href="#assignments" class="menu-item" onclick="showSection('assignments')">
+                    <i class="fas fa-tasks"></i> Assignments
+                </a>
+                <a href="#announcements" class="menu-item" onclick="showSection('announcements')">
+                    <i class="fas fa-bell"></i> Announcements
+                </a>
+                <a href="#documents" class="menu-item" onclick="showSection('documents')">
+                    <i class="fas fa-file"></i> Documents
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="main-content">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Welcome Back, John!</h2>
+
+                <!-- Stats -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h5>Courses</h5>
+                            <p>6</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <h5>GPA</h5>
+                            <p>3.8</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h5>Attendance</h5>
+                            <p>92%</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <h5>Assignments</h5>
+                            <p>15</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Announcements -->
+                <h4 class="section-title mt-5"><i class="fas fa-bell"></i> Recent Announcements</h4>
+                <div class="announcement-card">
+                    <h6><i class="fas fa-star"></i> Important: Mid-term Exams Schedule Released</h6>
+                    <p>The mid-term exams will be conducted from March 15-30, 2026. Please check your exam schedule on the portal.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> 2 hours ago</span>
+                </div>
+
+                <div class="announcement-card">
+                    <h6><i class="fas fa-info-circle"></i> Reminder: Submit Final Project by March 20</h6>
+                    <p>All students must submit their final projects by March 20, 2026. Late submissions will attract penalty.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> 1 day ago</span>
+                </div>
+
+                <div class="announcement-card">
+                    <h6><i class="fas fa-trophy"></i> Congratulations: New Merit List Published</h6>
+                    <p>The merit list for this semester has been published. Top performers will receive scholarships.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> 3 days ago</span>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-user"></i> My Profile</h2>
+
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; padding: 30px; color: white;">
+                            <div style="font-size: 80px; margin-bottom: 15px;">👨‍🎓</div>
+                            <h4>John Doe</h4>
+                            <p>Roll No: ST-2024-001</p>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 25px; margin-bottom: 20px;">
+                            <h5 style="color: #333; margin-bottom: 20px;"><i class="fas fa-info-circle"></i> Personal Information</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Full Name</p>
+                                    <p style="color: #333; font-weight: 600;">John Michael Doe</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Date of Birth</p>
+                                    <p style="color: #333; font-weight: 600;">January 15, 2008</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Email</p>
+                                    <p style="color: #333; font-weight: 600;">john.doe@studentportal.edu</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Phone</p>
+                                    <p style="color: #333; font-weight: 600;">+91 98765 43210</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Gender</p>
+                                    <p style="color: #333; font-weight: 600;">Male</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Religion</p>
+                                    <p style="color: #333; font-weight: 600;">Hindu</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 25px; margin-bottom: 20px;">
+                            <h5 style="color: #333; margin-bottom: 20px;"><i class="fas fa-map-marker-alt"></i> Address Information</h5>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Current Address</p>
+                                    <p style="color: #333; font-weight: 600;">123, Main Street, Apartment 4B, New Delhi - 110001</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">State</p>
+                                    <p style="color: #333; font-weight: 600;">Delhi</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">PIN Code</p>
+                                    <p style="color: #333; font-weight: 600;">110001</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 25px;">
+                            <h5 style="color: #333; margin-bottom: 20px;"><i class="fas fa-graduation-cap"></i> Academic Information</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Class</p>
+                                    <p style="color: #333; font-weight: 600;">10-A</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Roll Number</p>
+                                    <p style="color: #333; font-weight: 600;">ST-2024-001</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Admission Date</p>
+                                    <p style="color: #333; font-weight: 600;">June 15, 2024</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Session</p>
+                                    <p style="color: #333; font-weight: 600;">2024-2025</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Current GPA</p>
+                                    <p style="color: #333; font-weight: 600;">3.8 / 4.0</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <p style="color: #999; font-size: 14px; margin-bottom: 5px;">Status</p>
+                                    <span class="badge-custom">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn-custom"><i class="fas fa-edit"></i> Edit Profile</button>
+                    <button class="btn-custom" style="background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); margin-left: 10px;"><i class="fas fa-lock"></i> Change Password</button>
+                </div>
+            </div>
+
+            <!-- Timetable Section -->
+            <div id="timetable" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Class Timetable</h2>
+
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                    <h5 style="color: #333; margin-bottom: 15px;"><i class="fas fa-calendar-check"></i> Weekly Schedule</h5>
+                    <div class="table-responsive">
+                        <table class="grades-table">
+                            <thead>
+                                <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                                    <th>Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                    <th>Saturday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>8:00 - 9:00</strong></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Mathematics</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Physics</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">English</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Chemistry</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">History</span></td>
+                                    <td><span class="badge" style="background: #4ecdc4; color: white;">Sports</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>9:00 - 10:00</strong></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Physics</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Chemistry</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">History</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Computer Science</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Biology</span></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10:00 - 10:15</strong></td>
+                                    <td colspan="6" style="text-align: center; background: #fff9e6;"><strong>☕ Tea Break</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10:15 - 11:15</strong></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Chemistry</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">English</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Computer Science</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Biology</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Chemistry</span></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>11:15 - 12:15</strong></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">English</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Mathematics</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Physics</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">History</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Mathematics</span></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>12:15 - 1:00</strong></td>
+                                    <td colspan="6" style="text-align: center; background: #ffe6e6;"><strong>🍽️ Lunch Break</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1:00 - 2:00</strong></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Biology</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">History</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Biology</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">English</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Computer Science</span></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2:00 - 3:00</strong></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Computer Science</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Biology</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">Mathematics</span></td>
+                                    <td><span class="badge" style="background: #667eea; color: white;">Physics</span></td>
+                                    <td><span class="badge" style="background: #764ba2; color: white;">History</span></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px;">
+                            <h5 style="color: #333; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Subject Teachers</h5>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #667eea; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-chalkboard-user"></i> Mathematics</p>
+                                <p style="color: #333; margin: 0;">Dr. Sarah Johnson | Room No. 201</p>
+                            </div>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #667eea; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-chalkboard-user"></i> Physics</p>
+                                <p style="color: #333; margin: 0;">Prof. Michael Brown | Room No. 204</p>
+                            </div>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #667eea; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-chalkboard-user"></i> Chemistry</p>
+                                <p style="color: #333; margin: 0;">Dr. James Martinez | Room No. 206</p>
+                            </div>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #667eea; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-chalkboard-user"></i> English</p>
+                                <p style="color: #333; margin: 0;">Ms. Emily Davis | Room No. 208</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: #f9f9f9; border-radius: 12px; padding: 20px;">
+                            <h5 style="color: #333; margin-bottom: 15px;"><i class="fas fa-compass"></i> Room Locations</h5>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #764ba2; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-door-open"></i> Room 201</p>
+                                <p style="color: #333; margin: 0;">1st Floor, Block A | Mathematics, Science</p>
+                            </div>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #764ba2; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-door-open"></i> Room 204</p>
+                                <p style="color: #333; margin: 0;">1st Floor, Block B | Physics Lab</p>
+                            </div>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #764ba2; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-door-open"></i> Room 206</p>
+                                <p style="color: #333; margin: 0;">1st Floor, Block B | Chemistry Lab</p>
+                            </div>
+                            <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 8px;">
+                                <p style="color: #764ba2; font-weight: 600; margin-bottom: 3px;"><i class="fas fa-door-open"></i> Room 208</p>
+                                <p style="color: #333; margin: 0;">2nd Floor, Block C | English Class</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Section (moved after timetable) -->
+            <div id="courses" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-book"></i> My Courses</h2>
+
+                <div class="course-card">
+                    <h6>Mathematics - Algebra & Calculus</h6>
+                    <p style="color: #999; margin-bottom: 10px;">Dr. Sarah Johnson | 4 Credits</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 85%"></div>
+                    </div>
+                    <p style="margin-top: 8px; color: #666; font-size: 13px;">Progress: 85%</p>
+                </div>
+
+                <div class="course-card">
+                    <h6>Physics - Mechanics & Thermodynamics</h6>
+                    <p style="color: #999; margin-bottom: 10px;">Prof. Michael Brown | 4 Credits</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 78%"></div>
+                    </div>
+                    <p style="margin-top: 8px; color: #666; font-size: 13px;">Progress: 78%</p>
+                </div>
+
+                <div class="course-card">
+                    <h6>English Literature - Modern & Classical</h6>
+                    <p style="color: #999; margin-bottom: 10px;">Ms. Emily Davis | 3 Credits</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 90%"></div>
+                    </div>
+                    <p style="margin-top: 8px; color: #666; font-size: 13px;">Progress: 90%</p>
+                </div>
+
+                <div class="course-card">
+                    <h6>Computer Science - Data Structures</h6>
+                    <p style="color: #999; margin-bottom: 10px;">Dr. Robert Wilson | 4 Credits</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 88%"></div>
+                    </div>
+                    <p style="margin-top: 8px; color: #666; font-size: 13px;">Progress: 88%</p>
+                </div>
+
+                <div class="course-card">
+                    <h6>History - World Civilization</h6>
+                    <p style="color: #999; margin-bottom: 10px;">Prof. Lisa Anderson | 3 Credits</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 82%"></div>
+                    </div>
+                    <p style="margin-top: 8px; color: #666; font-size: 13px;">Progress: 82%</p>
+                </div>
+
+                <div class="course-card">
+                    <h6>Chemistry - Organic & Inorganic</h6>
+                    <p style="color: #999; margin-bottom: 10px;">Dr. James Martinez | 4 Credits</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 80%"></div>
+                    </div>
+                    <p style="margin-top: 8px; color: #666; font-size: 13px;">Progress: 80%</p>
+                </div>
+            </div>
+
+            <!-- Grades Section -->
+            <div id="grades" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-star"></i> My Grades</h2>
+
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Midterm</th>
+                            <th>Final</th>
+                            <th>Assignment</th>
+                            <th>Total Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mathematics</strong></td>
+                            <td>42/50</td>
+                            <td>58/60</td>
+                            <td>35/40</td>
+                            <td><strong>A+</strong></td>
+                            <td><span class="badge-custom">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Physics</strong></td>
+                            <td>38/50</td>
+                            <td>52/60</td>
+                            <td>32/40</td>
+                            <td><strong>A</strong></td>
+                            <td><span class="badge-custom">Very Good</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>English Literature</strong></td>
+                            <td>45/50</td>
+                            <td>55/60</td>
+                            <td>38/40</td>
+                            <td><strong>A+</strong></td>
+                            <td><span class="badge-custom">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Computer Science</strong></td>
+                            <td>44/50</td>
+                            <td>56/60</td>
+                            <td>36/40</td>
+                            <td><strong>A+</strong></td>
+                            <td><span class="badge-custom">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>History</strong></td>
+                            <td>40/50</td>
+                            <td>50/60</td>
+                            <td>33/40</td>
+                            <td><strong>A</strong></td>
+                            <td><span class="badge-custom">Very Good</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chemistry</strong></td>
+                            <td>39/50</td>
+                            <td>51/60</td>
+                            <td>32/40</td>
+                            <td><strong>A</strong></td>
+                            <td><span class="badge-custom">Very Good</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="color: #666; margin-top: 20px;"><strong>Overall GPA: 3.8/4.0</strong></p>
+                <p style="color: #999;">Current Rank: 3rd out of 120 students</p>
+            </div>
+
+            <!-- Attendance Section -->
+            <div id="attendance" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-check-circle"></i> Attendance Record</h2>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <i class="fas fa-check"></i>
+                            <h5>Present</h5>
+                            <p>138</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <i class="fas fa-times"></i>
+                            <h5>Absent</h5>
+                            <p>8</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h5>Percentage</h5>
+                            <p>92%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 style="color: #333; margin-top: 30px; margin-bottom: 15px;">Subject-wise Attendance</h5>
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mathematics</strong></td>
+                            <td>24</td>
+                            <td>1</td>
+                            <td>96%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Physics</strong></td>
+                            <td>23</td>
+                            <td>2</td>
+                            <td>92%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>English Literature</strong></td>
+                            <td>25</td>
+                            <td>0</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Computer Science</strong></td>
+                            <td>24</td>
+                            <td>1</td>
+                            <td>96%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>History</strong></td>
+                            <td>22</td>
+                            <td>3</td>
+                            <td>88%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chemistry</strong></td>
+                            <td>20</td>
+                            <td>5</td>
+                            <td>80%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Assignments Section -->
+            <div id="assignments" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-tasks"></i> My Assignments</h2>
+
+                <div class="announcement-card" style="border-left-color: #4ecdc4; background: #f0fbfa;">
+                    <h6 style="color: #4ecdc4;"><i class="fas fa-check-circle"></i> [SUBMITTED] Data Structures Project</h6>
+                    <p>Computer Science | Due: March 10, 2026</p>
+                    <p style="color: #666; margin: 10px 0;">Submitted on: March 9, 2026 at 2:30 PM</p>
+                    <span class="badge" style="background: #4ecdc4; color: white;">Submitted</span>
+                </div>
+
+                <div class="announcement-card" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-hourglass-end"></i> [PENDING] Essay on World Civilization</h6>
+                    <p>History | Due: March 15, 2026</p>
+                    <p style="color: #666; margin: 10px 0;">Days remaining: <strong>4 days</strong></p>
+                    <button class="btn-custom btn-sm">Submit Assignment</button>
+                </div>
+
+                <div class="announcement-card" style="border-left-color: #ff6b6b; background: #fff5f5;">
+                    <h6 style="color: #ff6b6b;"><i class="fas fa-exclamation-circle"></i> [OVERDUE] Chemistry Lab Report</h6>
+                    <p>Chemistry | Due: March 12, 2026</p>
+                    <p style="color: #ff6b6b; margin: 10px 0;"><strong>OVERDUE by 1 day</strong></p>
+                    <button class="btn-custom btn-sm" style="background: #ff6b6b;">Submit Now (Late)</button>
+                </div>
+
+                <div class="announcement-card" style="border-left-color: #ffd93d;">
+                    <h6><i class="fas fa-hourglass-end"></i> [PENDING] Physics Problem Set</h6>
+                    <p>Physics | Due: March 20, 2026</p>
+                    <p style="color: #666; margin: 10px 0;">Days remaining: <strong>9 days</strong></p>
+                    <button class="btn-custom btn-sm">Submit Assignment</button>
+                </div>
+            </div>
+
+            <!-- Announcements Section -->
+            <div id="announcements" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-bell"></i> All Announcements</h2>
+
+                <div class="announcement-card">
+                    <h6><i class="fas fa-star" style="color: #ffd93d;"></i> Important: Mid-term Exams Schedule Released</h6>
+                    <p>The mid-term exams will be conducted from March 15-30, 2026. Please check your exam schedule on the portal. Exam instructions and guidelines will be provided soon.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> March 11, 2026 - 2 hours ago</span>
+                </div>
+
+                <div class="announcement-card">
+                    <h6><i class="fas fa-info-circle" style="color: #667eea;"></i> Reminder: Submit Final Project by March 20</h6>
+                    <p>All students must submit their final projects by March 20, 2026 at 11:59 PM. Late submissions will attract a 10% penalty per day. Use the assignment submission portal.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> March 10, 2026 - 1 day ago</span>
+                </div>
+
+                <div class="announcement-card">
+                    <h6><i class="fas fa-trophy" style="color: #4ecdc4;"></i> Congratulations: New Merit List Published</h6>
+                    <p>The merit list for this semester has been published. Top 10 performers will receive merit scholarships. Check your result and contact the office for scholarship application details.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> March 8, 2026 - 3 days ago</span>
+                </div>
+
+                <div class="announcement-card">
+                    <h6><i class="fas fa-calendar" style="color: #ff6b6b;"></i> Winter Break Schedule & Summer Internship Notices</h6>
+                    <p>Winter break starts on March 25, 2026 and ends on April 10, 2026. Summer internship opportunities are now available. Interested students should submit their applications by March 22.</p>
+                    <span class="announcement-date"><i class="fas fa-clock"></i> March 5, 2026 - 6 days ago</span>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div id="documents" class="main-content" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-file"></i> Important Documents</h2>
+
+                <div class="announcement-card" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-file-pdf"></i> Admit Card - Semester Exam</h6>
+                    <p>Valid for Mid-term Examinations, January-March 2026</p>
+                    <button class="btn-custom btn-sm"><i class="fas fa-download"></i> Download</button>
+                </div>
+
+                <div class="announcement-card" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-file-pdf"></i> Student Handbook 2024-2025</h6>
+                    <p>Official handbook containing rules, regulations, and important information</p>
+                    <button class="btn-custom btn-sm"><i class="fas fa-download"></i> Download</button>
+                </div>
+
+                <div class="announcement-card" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-file-pdf"></i> Fee Receipt - Current Semester</h6>
+                    <p>Receipt for fee payment for Semester 2024-2025</p>
+                    <button class="btn-custom btn-sm"><i class="fas fa-download"></i> Download</button>
+                </div>
+
+                <div class="announcement-card" style="border-left-color: #667eea;">
+                    <h6><i class="fas fa-file-pdf"></i> Transcript - Previous Semester</h6>
+                    <p>Official transcript of marks and grades</p>
+                    <button class="btn-custom btn-sm"><i class="fas fa-download"></i> Download</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load user data from localStorage
+    function loadUserData() {
+        const userData = localStorage.getItem("userLoggedIn");
+        
+        if (!userData) {
+            // If no user data, redirect to login
+            window.location.href = "index.html";
+            return;
+        }
+
+        const user = JSON.parse(userData);
+        
+        // Update navbar with user name
+        const navUserName = document.getElementById('navUserName');
+        if (navUserName && user.studentName) {
+            navUserName.textContent = user.studentName;
+        }
+        
+        // Update sidebar profile
+        const profileH4 = document.querySelector('.profile-section h4');
+        if (profileH4 && user.studentName) {
+            profileH4.textContent = user.studentName;
+        }
+        
+        // Update sidebar roll number
+        const profilePs = document.querySelectorAll('.profile-section p');
+        if (profilePs.length > 0 && user.studentId) {
+            profilePs[0].textContent = 'Roll No: ' + user.studentId;
+        }
+        
+        console.log("User logged in:", user);
+        console.log("Login Time:", user.loginTime);
+    }
+
+    function showSection(sectionId) {
+        // Hide all sections
+        const sections = ['dashboard', 'profile', 'courses', 'timetable', 'attendance', 'grades', 'assignments', 'announcements', 'documents'];
+        sections.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.style.display = 'none';
+        });
+
+        // Show selected section
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) selectedSection.style.display = 'block';
+
+        // Update active menu item
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        if (event && event.target) {
+            const menuItem = event.target.closest('.menu-item');
+            if (menuItem) menuItem.classList.add('active');
+        }
+    }
+
+    function logoutUser() {
+        // Show logout confirmation
+        if (confirm("Are you sure you want to logout?")) {
+            // Clear user data from localStorage
+            localStorage.removeItem("userLoggedIn");
+            
+            // Add fadeout effect
+            document.body.style.opacity = "0";
+            document.body.style.transition = "opacity 0.5s ease";
+            
+            // Redirect to login page
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 500);
+        }
+    }
+
+    // Load user data when page loads
+    window.addEventListener('load', function() {
+        loadUserData();
+    });
+
+    // Prevent back button after logout
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            const userData = localStorage.getItem("userLoggedIn");
+            if (!userData) {
+                window.location.href = "index.html";
+            }
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
